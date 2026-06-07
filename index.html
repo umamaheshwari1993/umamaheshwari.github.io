@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Uma Maheshwari | Botanist & Educator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --green:  #3d6b4f;
+      --green2: #5a8f6e;
+      --leaf:   #a8c5a0;
+      --cream:  #f5f0e8;
+      --warm:   #ede5d8;
+      --gold:   #b8860b;
+      --amber:  #d4a843;
+      --text:   #2d2a24;
+      --muted:  #6b6558;
+      --white:  #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Jost',sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--warm); }
+    ::-webkit-scrollbar-thumb { background:var(--green2); border-radius:3px; }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; width:100%; z-index:200;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1rem 5rem;
+      background:rgba(245,240,232,0.95);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(168,197,160,0.3);
+    }
+    .nav-brand { display:flex; flex-direction:column; }
+    .nav-name { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--green); font-weight:700; }
+    .nav-title { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--text); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:500; transition:color 0.3s; }
+    .nav-links a:hover { color:var(--green); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height:100vh; padding:7rem 5rem 5rem;
+      display:grid; grid-template-columns:1.1fr 0.9fr; gap:4rem; align-items:center;
+      position:relative; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(90,143,110,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(168,197,160,0.15) 0%, transparent 60%);
+    }
+    /* Decorative botanical circles */
+    .hero-bg::before {
+      content:'';
+      position:absolute; top:-100px; right:200px;
+      width:500px; height:500px; border-radius:50%;
+      border:1px solid rgba(90,143,110,0.12);
+    }
+    .hero-bg::after {
+      content:'';
+      position:absolute; top:50px; right:100px;
+      width:300px; height:300px; border-radius:50%;
+      border:1px solid rgba(90,143,110,0.1);
+    }
+
+    .hero-content { position:relative; z-index:1; }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:0.7rem;
+      font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;
+      color:var(--green); font-weight:600; margin-bottom:1.8rem;
+      animation:fadeUp 0.7s ease both;
+    }
+    .hero-eyebrow::before { content:''; width:32px; height:1.5px; background:var(--green); }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(3.2rem,5vw,5.5rem);
+      font-weight:700; line-height:1.0; color:var(--text);
+      animation:fadeUp 0.7s 0.12s ease both;
+    }
+    .hero h1 .highlight { color:var(--green); font-style:italic; }
+    .hero-tagline {
+      margin-top:1.2rem;
+      font-family:'Playfair Display',serif; font-style:italic;
+      font-size:1.15rem; color:var(--green2);
+      animation:fadeUp 0.7s 0.22s ease both;
+    }
+    .hero-bio {
+      margin-top:1.5rem;
+      font-size:0.95rem; color:var(--muted); line-height:1.85; max-width:480px;
+      animation:fadeUp 0.7s 0.32s ease both;
+    }
+    .hero-meta {
+      margin-top:2rem; display:flex; flex-wrap:wrap; gap:1.5rem;
+      animation:fadeUp 0.7s 0.42s ease both;
+    }
+    .meta-pill {
+      display:flex; align-items:center; gap:0.5rem;
+      font-size:0.78rem; color:var(--muted); letter-spacing:0.06em;
+    }
+    .meta-pill .dot { width:6px; height:6px; border-radius:50%; background:var(--green2); }
+    .hero-cta {
+      margin-top:2.5rem; display:flex; gap:1rem; flex-wrap:wrap;
+      animation:fadeUp 0.7s 0.52s ease both;
+    }
+    .btn { padding:0.8rem 2rem; border-radius:2px; font-family:'Jost',sans-serif; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; text-decoration:none; cursor:pointer; border:none; transition:all 0.3s; }
+    .btn-green { background:var(--green); color:white; }
+    .btn-green:hover { background:var(--green2); transform:translateY(-2px); box-shadow:0 8px 24px rgba(61,107,79,0.3); }
+    .btn-outline { background:transparent; color:var(--green); border:1.5px solid var(--green); }
+    .btn-outline:hover { background:var(--green); color:white; transform:translateY(-2px); }
+
+    .hero-right { position:relative; z-index:1; display:flex; flex-direction:column; gap:1.2rem; animation:fadeUp 0.7s 0.2s ease both; }
+    .hero-card {
+      background:white; padding:1.6rem 2rem;
+      border-left:3px solid var(--green2);
+      box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    }
+    .hero-card .card-num { font-family:'Playfair Display',serif; font-size:2.6rem; color:var(--green); font-weight:700; line-height:1; }
+    .hero-card .card-label { font-size:0.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.3rem; }
+    .hero-avatar {
+      width:100%; aspect-ratio:4/3;
+      background:linear-gradient(135deg, var(--green) 0%, var(--green2) 60%, var(--leaf) 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.8rem;
+      color:white;
+    }
+    .avatar-initials { font-family:'Playfair Display',serif; font-size:4.5rem; font-weight:700; line-height:1; }
+    .avatar-sub { font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase; opacity:0.75; }
+    .cert-badge {
+      background:var(--gold); color:white;
+      padding:0.8rem 1.5rem; display:flex; align-items:center; gap:0.8rem;
+    }
+    .cert-badge .badge-icon { font-size:1.4rem; }
+    .cert-badge .badge-text { font-size:0.78rem; line-height:1.4; }
+    .cert-badge .badge-text strong { display:block; font-size:0.9rem; }
+
+    /* ── SECTION BASE ── */
+    section { padding:6rem 5rem; }
+    .section-header { margin-bottom:3.5rem; }
+    .section-tag { font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--green); font-weight:600; margin-bottom:0.5rem; }
+    .section-h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,3vw,3rem); font-weight:700; color:var(--text); line-height:1.1; }
+    .section-h2 em { font-style:italic; color:var(--green); }
+    .section-rule { width:44px; height:2.5px; background:linear-gradient(90deg, var(--green), var(--amber)); margin-top:1rem; }
+
+    /* ── SKILLS ── */
+    .skills-section { background:var(--green); }
+    .skills-section .section-tag { color:var(--leaf); }
+    .skills-section .section-h2 { color:var(--cream); }
+    .skills-section .section-h2 em { color:var(--leaf); }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; background:rgba(255,255,255,0.08); }
+    .skill-tile {
+      background:rgba(255,255,255,0.04); padding:2rem 1.8rem;
+      transition:background 0.3s, transform 0.3s;
+    }
+    .skill-tile:hover { background:rgba(255,255,255,0.1); transform:translateY(-3px); }
+    .skill-icon { font-size:1.8rem; margin-bottom:0.8rem; }
+    .skill-tile h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--cream); margin-bottom:0.5rem; }
+    .skill-tile p { font-size:0.82rem; color:var(--leaf); line-height:1.6; }
+
+    /* ── EXPERIENCE ── */
+    .experience-section { background:white; }
+    .exp-grid { display:flex; flex-direction:column; gap:0; }
+    .exp-item {
+      display:grid; grid-template-columns:160px 40px 1fr;
+      padding-bottom:2.5rem;
+    }
+    .exp-date { font-size:0.72rem; text-align:right; color:var(--amber); text-transform:uppercase; letter-spacing:0.08em; padding-top:0.3rem; line-height:1.5; }
+    .exp-spine { display:flex; flex-direction:column; align-items:center; }
+    .exp-dot { width:12px; height:12px; border-radius:50%; background:var(--green); border:2px solid white; box-shadow:0 0 0 2px var(--green); flex-shrink:0; margin-top:0.22rem; }
+    .exp-line { flex:1; width:1.5px; background:var(--warm); margin-top:6px; }
+    .exp-item:last-child .exp-line { display:none; }
+    .exp-body {}
+    .exp-body h3 { font-family:'Playfair Display',serif; font-size:1.35rem; color:var(--text); font-weight:600; margin-bottom:0.2rem; }
+    .exp-org { font-size:0.78rem; color:var(--green); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.7rem; }
+    .exp-body p { font-size:0.88rem; color:var(--muted); line-height:1.75; }
+    .exp-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.8rem; }
+    .exp-tag { font-size:0.7rem; padding:0.2rem 0.7rem; background:var(--warm); color:var(--green); border-radius:20px; letter-spacing:0.06em; }
+
+    /* ── EDUCATION ── */
+    .education-section { background:var(--cream); }
+    .edu-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .edu-card {
+      background:white; padding:2.2rem;
+      border-bottom:3px solid var(--green);
+      box-shadow:0 2px 16px rgba(0,0,0,0.05);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .edu-card:hover { transform:translateY(-5px); box-shadow:0 12px 36px rgba(0,0,0,0.1); }
+    .edu-year { font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--amber); margin-bottom:0.8rem; }
+    .edu-card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--text); margin-bottom:0.4rem; }
+    .edu-inst { font-size:0.82rem; color:var(--muted); }
+
+    /* ── PUBLICATIONS ── */
+    .publications-section { background:white; }
+    .pub-list { display:flex; flex-direction:column; gap:1.5rem; }
+    .pub-card {
+      padding:1.8rem 2rem; background:var(--cream);
+      border-left:3px solid var(--green2);
+      transition:border-color 0.3s, box-shadow 0.3s;
+    }
+    .pub-card:hover { border-color:var(--green); box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+    .pub-journal { font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber); margin-bottom:0.5rem; }
+    .pub-card h3 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--text); line-height:1.4; margin-bottom:0.4rem; }
+    .pub-date { font-size:0.78rem; color:var(--muted); }
+
+    /* ── PROJECTS ── */
+    .projects-section { background:var(--green); }
+    .projects-section .section-tag { color:var(--leaf); }
+    .projects-section .section-h2 { color:white; }
+    .projects-section .section-h2 em { color:var(--leaf); }
+    .proj-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.5rem; }
+    .proj-card {
+      padding:2rem; background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);
+      transition:background 0.3s, transform 0.3s;
+    }
+    .proj-card:hover { background:rgba(255,255,255,0.12); transform:translateY(-4px); }
+    .proj-year { font-size:0.7rem; color:var(--leaf); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.8rem; }
+    .proj-card h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:white; line-height:1.4; margin-bottom:0.6rem; }
+    .proj-card p { font-size:0.82rem; color:rgba(168,197,160,0.9); line-height:1.6; }
+
+    /* ── CERTIFICATIONS ── */
+    .certs-section { background:var(--cream); }
+    .certs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem; }
+    .cert-card {
+      background:white; padding:1.8rem;
+      display:flex; align-items:flex-start; gap:1.2rem;
+      box-shadow:0 2px 12px rgba(0,0,0,0.06);
+      transition:transform 0.3s;
+    }
+    .cert-card:hover { transform:translateY(-3px); }
+    .cert-logo { width:44px; height:44px; border-radius:4px; background:var(--warm); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+    .cert-info h3 { font-size:0.95rem; color:var(--text); font-weight:600; margin-bottom:0.2rem; }
+    .cert-info .issuer { font-size:0.78rem; color:var(--green); }
+    .cert-info .date { font-size:0.72rem; color:var(--muted); margin-top:0.2rem; }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background:linear-gradient(135deg, #1e3828 0%, var(--green) 100%);
+      text-align:center;
+    }
+    .contact-section .section-tag { color:var(--leaf); }
+    .contact-section .section-h2 { color:white; }
+    .contact-section .section-h2 em { color:var(--leaf); }
+    .contact-intro { color:rgba(168,197,160,0.9); font-size:0.95rem; max-width:500px; margin:1rem auto 3rem; line-height:1.8; }
+    .contact-chips { display:flex; justify-content:center; flex-wrap:wrap; gap:1rem; }
+    .chip {
+      display:flex; align-items:center; gap:0.6rem;
+      padding:0.85rem 1.8rem; border:1px solid rgba(255,255,255,0.18);
+      color:white; text-decoration:none; font-size:0.8rem; letter-spacing:0.08em;
+      transition:all 0.3s; border-radius:2px;
+    }
+    .chip:hover { background:rgba(255,255,255,0.12); transform:translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background:#111; color:#444; text-align:center; padding:1.5rem; font-size:0.74rem; letter-spacing:0.1em; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.vis { opacity:1; transform:translateY(0); }
+    .reveal-d1 { transition-delay:0.08s; }
+    .reveal-d2 { transition-delay:0.16s; }
+    .reveal-d3 { transition-delay:0.24s; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      nav { padding:1rem 1.5rem; }
+      .nav-links { display:none; }
+      .hero { grid-template-columns:1fr; padding:5.5rem 1.5rem 3rem; }
+      .hero-right { display:none; }
+      section { padding:4rem 1.5rem; }
+      .exp-item { grid-template-columns:90px 30px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-name">Uma Maheshwari</span>
+    <span class="nav-title">Botanist · Educator · Researcher</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Botanist &amp; Educator</div>
+    <h1>Uma<br><span class="highlight">Maheshwari</span></h1>
+    <p class="hero-tagline">Nurturing minds. Growing knowledge.</p>
+    <p class="hero-bio">
+      MPhil in Botany/Plant Biology with a rich career spanning botanical research, scientific publication, and school leadership. Currently serving as <strong>Assistant Department Head &amp; Biology Teacher</strong> at Vel's Vidhyalaya, Kovilpatti — where science meets education.
+    </p>
+    <div class="hero-meta">
+      <span class="meta-pill"><span class="dot"></span> Kovilpatti, Tamil Nadu</span>
+      <span class="meta-pill"><span class="dot"></span> 4 Published Research Papers</span>
+      <span class="meta-pill"><span class="dot"></span> Microsoft Certified Educator</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-green">View Experience</a>
+      <a href="#publications" class="btn btn-outline">Research &amp; Publications</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-avatar">
+      <div class="avatar-initials">UM</div>
+      <div class="avatar-sub">Uma Maheshwari</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--warm);">
+      <div class="hero-card">
+        <div class="card-num">8+</div>
+        <div class="card-label">Years Teaching</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-num">4</div>
+        <div class="card-label">Publications</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-num">3</div>
+        <div class="card-label">Institutions</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-num">MPhil</div>
+        <div class="card-label">Botany</div>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <div class="badge-icon">🏆</div>
+      <div class="badge-text"><strong>Microsoft Certified Educator</strong>Issued Feb 2023 · Microsoft</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-header">
+    <div class="section-tag reveal">Expertise</div>
+    <h2 class="section-h2 reveal">Core <em>Skills</em></h2>
+    <div class="section-rule reveal"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-tile reveal">
+      <div class="skill-icon">🌿</div>
+      <h3>Botany & Plant Biology</h3>
+      <p>Deep expertise in plant taxonomy, phytochemistry, and botanical survey from MPhil studies and research at BSI.</p>
+    </div>
+    <div class="skill-tile reveal reveal-d1">
+      <div class="skill-icon">🧫</div>
+      <h3>Biological Research</h3>
+      <p>Conducted peer-reviewed research on plant extracts, organic amendments, and biochemical parameters.</p>
+    </div>
+    <div class="skill-tile reveal reveal-d2">
+      <div class="skill-icon">🏫</div>
+      <h3>Department Supervision</h3>
+      <p>Leading the academic department at Vel's Vidhyalaya — coordinating staff, curriculum, and operations.</p>
+    </div>
+    <div class="skill-tile reveal">
+      <div class="skill-icon">📋</div>
+      <h3>Department Management</h3>
+      <p>Managing administrative workflows, academic planning, and institutional coordination effectively.</p>
+    </div>
+    <div class="skill-tile reveal reveal-d1">
+      <div class="skill-icon">⚙️</div>
+      <h3>Administrative Management</h3>
+      <p>Overseeing school operations, policies, and ensuring a productive learning environment.</p>
+    </div>
+    <div class="skill-tile reveal reveal-d2">
+      <div class="skill-icon">💻</div>
+      <h3>EdTech & Digital Teaching</h3>
+      <p>Microsoft Certified Educator — integrating technology into classroom teaching for better outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="section-header">
+    <div class="section-tag reveal">Career</div>
+    <h2 class="section-h2 reveal">Work <em>Experience</em></h2>
+    <div class="section-rule reveal"></div>
+  </div>
+  <div class="exp-grid">
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Sep 2023 – Present<br>2 yrs 10 mos</div>
+      <div class="exp-spine"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <h3>Assistant Department Head</h3>
+        <div class="exp-org">Vel's Vidhyalaya · Full-time · Kovilpatti, Tamil Nadu</div>
+        <p>Leading the academic department with full responsibility for department supervision, staff coordination, and administrative management. Driving curriculum standards and fostering a collaborative teaching environment.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Department Supervision</span>
+          <span class="exp-tag">Department Management</span>
+          <span class="exp-tag">Administrative Management</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">May 2023 – Present<br>3 yrs 2 mos</div>
+      <div class="exp-spine"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <h3>Biology Teacher</h3>
+        <div class="exp-org">Vel's Vidhyalaya · Kovilpatti, Tamil Nadu</div>
+        <p>Teaching Biology to senior secondary students, designing engaging lesson plans, conducting practicals, and mentoring students towards academic excellence in life sciences.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Biology</span>
+          <span class="exp-tag">Curriculum Design</span>
+          <span class="exp-tag">Student Mentoring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Jun 2021 – May 2023<br>2 years</div>
+      <div class="exp-spine"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <h3>Facilitator</h3>
+        <div class="exp-org">Wisdom Wealth International School · Virudhunagar, Tamil Nadu</div>
+        <p>Facilitated learning experiences for students in an international school environment, adapting teaching methodologies to diverse learning styles and fostering critical thinking.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Facilitation</span>
+          <span class="exp-tag">Pedagogy</span>
+          <span class="exp-tag">International Curriculum</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Mar 2019 – Apr 2021<br>2 yrs 2 mos</div>
+      <div class="exp-spine"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <h3>Biology Teacher</h3>
+        <div class="exp-org">Vel's Vidhyalaya · Kovilpatti, Tamil Nadu</div>
+        <p>First tenure at Vel's Vidhyalaya as a Biology Teacher — delivering quality science education, maintaining academic records, and contributing to school development initiatives.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Biology Teaching</span>
+          <span class="exp-tag">Student Assessment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-date">Jul 2017 – Dec 2018<br>1 yr 6 mos</div>
+      <div class="exp-spine"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <h3>Junior Researcher</h3>
+        <div class="exp-org">Botanical Survey of India · Kolkata, West Bengal</div>
+        <p>Conducted botanical surveys and field research as part of India's premier botanical institution. Contributed to plant taxonomy studies and documentation of flora, leading to published research in peer-reviewed journals.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Botanical Survey</span>
+          <span class="exp-tag">Field Research</span>
+          <span class="exp-tag">Plant Taxonomy</span>
+          <span class="exp-tag">Scientific Writing</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="publications-section" id="publications">
+  <div class="section-header">
+    <div class="section-tag reveal">Research</div>
+    <h2 class="section-h2 reveal">Scientific <em>Publications</em></h2>
+    <div class="section-rule reveal"></div>
+  </div>
+  <div class="pub-list">
+    <div class="pub-card reveal">
+      <div class="pub-journal">Journal of Threatened Taxa · Vol. 13(1) · Jan 2021</div>
+      <h3>On the occurrence and distribution of the narrowly endemic Andaman Lantern Flower Ceropegia andamanica (Apocynaceae: Ceropegieae)</h3>
+      <div class="pub-date">Pages 17597–17600</div>
+    </div>
+    <div class="pub-card reveal reveal-d1">
+      <div class="pub-journal">World Journal of Pharmacy and Pharmaceutical Sciences · Vol. 6(3) · Feb 2017</div>
+      <h3>Utilization of Seaweed Extract to Enhance Growth and Biochemical Parameters of Raphanus sativus Var. Pusa Chetki</h3>
+      <div class="pub-date">Pages 1177–1183</div>
+    </div>
+    <div class="pub-card reveal reveal-d2">
+      <div class="pub-journal">Int. Journal of Research in Ayurveda & Pharmacy · Vol. 8(1) · Feb 2017</div>
+      <h3>Anti-Inflammatory Potential of Capparis diversifolia Wight & Arn. Leaf Extract against Carrageenan Induced Paw Edema in Rats</h3>
+      <div class="pub-date">Pages 101–103</div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-journal">International Journal of Applied and Pure Science and Agriculture · Vol. 3(1) · Jan 2017</div>
+      <h3>Phytochemical Screening of The Leaf Extract of Capparis divaricata Lam. by GC-MS Analysis</h3>
+      <div class="pub-date">Pages 133–138</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="section-header">
+    <div class="section-tag reveal">Academic Work</div>
+    <h2 class="section-h2 reveal">Research <em>Projects</em></h2>
+    <div class="section-rule reveal"></div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-year">Sep 2015 – May 2016 · St. Mary's College</div>
+      <h3>Impact of Organic Manures on Soil Properties, Growth and Yield of Okra (A. esculentus (L.) Moench)</h3>
+      <p>Investigated how organic manures affect soil composition and the agricultural yield of okra, contributing to sustainable farming practices.</p>
+    </div>
+    <div class="proj-card reveal reveal-d1">
+      <div class="proj-year">Dec 2013 – Mar 2015 · St. Mary's College</div>
+      <h3>A Study on Organic Extracts and Amendments on Growth and Parameters of R. Sativus var. P. Chetki</h3>
+      <p>Examined the effects of organic extracts and soil amendments on radish growth parameters — research that evolved into published journal work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education-section" id="education">
+  <div class="section-header">
+    <div class="section-tag reveal">Academic Background</div>
+    <h2 class="section-h2 reveal">Education &amp; <em>Qualifications</em></h2>
+    <div class="section-rule reveal"></div>
+  </div>
+  <div class="edu-cards">
+    <div class="edu-card reveal">
+      <div class="edu-year">2010 – 2016</div>
+      <h3>Master of Philosophy (MPhil)</h3>
+      <div class="edu-inst">Botany / Plant Biology · St. Mary's College</div>
+    </div>
+    <div class="edu-card reveal reveal-d1">
+      <div class="edu-year">1996 – 2008</div>
+      <h3>Botany / Plant Biology</h3>
+      <div class="edu-inst">Counian Matriculation Higher Secondary School</div>
+    </div>
+  </div>
+
+  <!-- Certifications & Courses -->
+  <div style="margin-top:3rem;">
+    <div class="section-tag reveal" style="margin-bottom:1rem;">Certifications &amp; Courses</div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-logo">🖥️</div>
+        <div class="cert-info">
+          <h3>MCE: Microsoft Certified Educator</h3>
+          <div class="issuer">Microsoft</div>
+          <div class="date">Issued February 2023</div>
+        </div>
+      </div>
+      <div class="cert-card reveal reveal-d1">
+        <div class="cert-logo">🌿</div>
+        <div class="cert-info">
+          <h3>Herbal Entrepreneurship</h3>
+          <div class="issuer">St. Mary's College</div>
+          <div class="date">Academic Course</div>
+        </div>
+      </div>
+      <div class="cert-card reveal reveal-d2">
+        <div class="cert-logo">🐟</div>
+        <div class="cert-info">
+          <h3>Ornamental Fish Culture</h3>
+          <div class="issuer">St. Mary's College</div>
+          <div class="date">Academic Course</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-tag reveal">Let's Connect</div>
+  <h2 class="section-h2 reveal">Get In <em>Touch</em></h2>
+  <p class="contact-intro reveal">
+    Whether for academic collaborations, research discussions, or educational partnerships — Uma welcomes meaningful conversations.
+  </p>
+  <div class="contact-chips reveal">
+    <a href="https://www.linkedin.com/in/uma-maheshwari-1499247a/" target="_blank" class="chip">🔗 LinkedIn Profile</a>
+    <a href="mailto:" class="chip">✉️ Send an Email</a>
+    <a href="#" class="chip">📍 Kovilpatti, Tamil Nadu</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Uma Maheshwari · MPhil Botany · Educator & Researcher · Kovilpatti, Tamil Nadu, India
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const d = parseInt(e.target.className.match(/reveal-d(\d)/)?.[1]||0);
+        setTimeout(() => e.target.classList.add('vis'), d * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
